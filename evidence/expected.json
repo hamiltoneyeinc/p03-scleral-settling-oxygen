@@ -1,0 +1,41 @@
+{
+  "schema": "optoformal.expected.v1",
+  "project": "P03",
+  "tolerances": {
+    "frozen_analytical_abs_err_max": 1e-12,
+    "rk4_max_abs_err_m_max": 1e-8,
+    "rk4_order_ratio_min": 12.0,
+    "rk4_order_ratio_max": 20.0,
+    "scipy_cross_err_m_max": 1e-9,
+    "fv_linear_rel_err_max": 0.0005,
+    "fv_linear_flux_imbalance_rel_max": 1e-9,
+    "fv_monod_flux_imbalance_rel_max": 1e-8,
+    "fv_monod_gci_fine_rel_max": 0.005,
+    "fv_monod_closed_min_rel21_max": 0.005,
+    "monod_vs_linear_min_divergence_mmHg": 5.0,
+    "ccx_haptic_gci_fine_rel_max": 0.01,
+    "ccx_haptic_settle_min_um": 40.0,
+    "ccx_haptic_settle_max_um": 180.0,
+    "jax_gullstrand_abs_err_D_max": 0.005
+  },
+  "frozen_parameters": {
+    "wear_horizon_s": 28800.0,
+    "h0_baseline_m": 0.00035,
+    "kappa_baseline_inv_m2_s": 250.0,
+    "s_inf_baseline_m": 0.00010,
+    "tau_baseline_s": 5400.0,
+    "v_min_clearance_m": 0.00010,
+    "dk_tear_barrer": 80.0,
+    "dk_cornea_barrer": 29.5,
+    "t_cornea_cm": 0.055,
+    "p_ext_open_mmHg": 155.0,
+    "p_ext_closed_mmHg": 55.0,
+    "p_aq_mmHg": 24.1,
+    "k_m_mmHg": 2.2,
+    "q_max_scaled": 3000000.0,
+    "R_cornea_cm_per_barrer": 0.0004,
+    "p_star_holden_mertz_mmHg": 76.0,
+    "n_tear": 1.336,
+    "barrer_si": 7.500615758456563e-18
+  }
+}

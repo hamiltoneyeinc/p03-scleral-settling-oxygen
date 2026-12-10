@@ -1,0 +1,117 @@
+{
+  "banned_hits": [],
+  "core_audited_count": 46,
+  "core_passed": true,
+  "core_scleral_axioms": {
+    "OptoFormalCore.conjSettle_bounds_and_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.conjSettle_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.conjSettle_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.cornealPo2_flux_continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.cornealPo2_settling_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.gullstrand_vault_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.gullstrand_vault_shift_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.oxygen_floor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.safe_vault_window_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.stefanGap_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.stefanGap_pos_and_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.stefanGap_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalCore.vault_horizon_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "dyn_wrapper": {
+    "certificate_sha256": "a87bb087c716a7380ab6addacdf0962c60c66ed175e0ad63a6cf26f202c1f084",
+    "deterministic_transform_verified": true,
+    "wrapper_sha256": "a0a215be3fa609cfc84157a83293b71cf9dd7b8b138edab3de4c29e140545d8e"
+  },
+  "o2_wrapper": {
+    "certificate_sha256": "dc1e76fa0314a06caca006bb8f2821fb7458fdf62cfee279e0ac6e47132c05fb",
+    "deterministic_transform_verified": true,
+    "wrapper_sha256": "a6ff619a28b30bf016cd50220778b9ee81bc57eaa64758e404154c0ae6661169"
+  },
+  "p03_audited_count": 6,
+  "p03_axioms": {
+    "Projects.P03.bridge_p03_dyn_conjugacy_matches_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P03.bridge_p03_o2_candidate_matches_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P03.bridge_p03_o2_floor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P03.bridge_p03_settling_power_shift_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P03.bridge_p03_trajectory_in_dyn_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P03.corollary_safe_vault_window_collapse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "p03_passed": true
+}

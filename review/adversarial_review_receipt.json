@@ -1,0 +1,91 @@
+{
+  "project": "P03",
+  "reviewer_model": "openai-codex-audit",
+  "reviewer_mode": "stateless_blind_readonly_codex_audit_high",
+  "author_model": "gemini-4-neon",
+  "review_date": "2026-12-09",
+  "initial_verdict": "BLOCKED",
+  "blocking_issues_found": 5,
+  "blocking_resolutions": [
+    {
+      "id": "B1",
+      "status": "FIXED_AND_VERIFIED",
+      "resolution": "Added matched-posterior (p_b = p_aq = 24.1 mmHg, R_c = 4.0e-4 cm/Barrer) linear uptake comparator alongside the zero-base Holden-Mertz complete model in p03_sandbox_worker.py, Figure 2A, and paper.typ, reporting 17.6 mmHg pure uptake-law divergence and 28.6 mmHg complete-model difference separately."
+    },
+    {
+      "id": "B2",
+      "status": "FIXED_AND_VERIFIED",
+      "resolution": "Replaced 'anoxia' wording with 'severe interior corneal hypoxia (< K_m = 2.2 mmHg)' for the positive 1.25 mmHg minimum, restricted the 0.0002% GCI claim strictly to open-eye surface pO2, and added a separate 3-grid refinement check (40/80/160) on the closed-eye interior minimum (1.2473/1.2478/1.2472 mmHg, rel_change_21 = 0.048%)."
+    },
+    {
+      "id": "B3",
+      "status": "FIXED_AND_VERIFIED",
+      "resolution": "Labeled -0.417/-0.629 D strictly as in-air tear-slab equivalent-power shifts verifying Lean's gullstrand_vault_shift, added independent JAX 2x2 ABCD on-eye GP/tear/cornea (1.43/1.336/1.376) two-interface shifts (-0.014/-0.021 D), and removed overstated clinical over-refraction magnitude claims from paper.typ and outreach drafts."
+    },
+    {
+      "id": "B4",
+      "status": "FIXED_AND_VERIFIED",
+      "resolution": "Widened formalgen_dyn s domain to [-1e-5, 5e-4] m so insertion s(0)=0 lies strictly inside obj0.dom, proved Projects.P03.bridge_p03_trajectory_in_dyn_domain covering all t in [0, T] (6/6 audited clean), moved CalculiX moderate-settling kappa to 1.0 m^-2 s^-1 inside the certified [1, 1e5] domain, and separated all-time coordinate identity from domain-restricted morphism coverage in paper.typ."
+    },
+    {
+      "id": "B5",
+      "status": "FIXED_AND_VERIFIED",
+      "resolution": "Split flux conservation into separate frozen gates in expected.json matching SPEC.md: fv_linear_flux_imbalance_rel_max = 1e-9 (achieved 3.26e-13) and fv_monod_flux_imbalance_rel_max = 1e-8 (achieved 1.56e-13)."
+    }
+  ],
+  "advisories_addressed": [
+    "Documented Holden-Mertz Dk/t = 24.1e-9 units and unrounded R_c = 3.992e-4 rounded to 4.0e-4 cm/Barrer.",
+    "Described CalculiX haptic s_inf accurately as the difference of two static elastic endpoint solves (empirical monotonicity verified across 24->96->384) and noted ~27% linear-elastic relaxed strain.",
+    "Reported direct vault error max|v_num - v_exact| for both JAX RK4 (6.11e-10 um) and SciPy DOP853 (1.45e-9 um)."
+  ],
+  "post_fix_replay_receipt_sha256": "94ab1de9ced4d4fe7a06bf7457bdf67d677daafe628125bee435a1be07f6bb1d",
+  "verdict": "APPROVED",
+  "policy_note": "Single stateless blind adversarial review pass completed; all 5 witnessed blocking defects closed red->green and verified via full verify_p03.sh replay (zero second review loop).",
+  "raw_initial_review": {
+    "verdict": "BLOCKED",
+    "blocking_issues": [
+      {
+        "id": "B1",
+        "severity": "HIGH",
+        "location": "p03_sandbox_worker.py:126\u2013130",
+        "witness": "The reported 28.57 mmHg gap does not isolate nonlinear uptake. The lumped model uses a 0 mmHg posterior reference while the Monod model receives 24.1 mmHg of aqueous oxygen. At the reported peak, changing only the lumped posterior reference to 24.1 mmHg reduces the gap to 16.43 mmHg. In the closed-eye 300 \u00b5m case, the same change reverses the sign of the comparison.",
+        "fix": "Compare the uptake laws under matched posterior conditions and state how the linear comparator is calibrated. If retaining the existing sweep, label it a comparison of complete models rather than a measured effect of Monod kinetics."
+      },
+      {
+        "id": "B2",
+        "severity": "HIGH",
+        "location": "paper/paper.typ:22,97\u2013100",
+        "witness": "The abstract calls the modeled 1.25 mmHg interior minimum anoxia, although it is positive. The cited GCI covers anterior surface pressure in one open-eye case, not the closed-eye interior minimum. A read-only rerun at 40, 80, and 160 cells per layer gives 1.247316, 1.247792, and 1.247189 mmHg for that minimum, which the project's GCI routine classifies as non-monotone.",
+        "fix": "Report low modeled interior oxygen rather than anoxia. Limit the existing GCI claim to the open-eye surface pressure and verify the closed-eye minimum separately if it remains a headline result."
+      },
+      {
+        "id": "B3",
+        "severity": "HIGH",
+        "location": "paper/paper.typ:93",
+        "witness": "The independent ABCD calculation agrees with the formula for an in-air tear slab. Both implementations set the media outside the tear layer to index 1.0, so neither verifies on-eye over-refraction. For the same steep-case radii and 300 \u00b5m change, illustrative rigid-lens and corneal indices of 1.43 and 1.376 change the two-interface result from \u22120.629 D to \u22120.021 D, even before modeling the rest of the eye.",
+        "fix": "Label the numbers as in-air paraxial equivalent-power shifts and remove the clinical over-refraction magnitude claim, or verify it with a full on-eye optical model."
+      },
+      {
+        "id": "B4",
+        "severity": "HIGH",
+        "location": "workspace/lean/Projects/P03.lean:bridge_p03_dyn_conjugacy_matches_core",
+        "witness": "The bridge proves a coordinate identity by unfolding the generated static Candidate. It does not establish that the core IVP lies in the domain of the certified dynamical morphism. The emitted Generated.obj0 requires s > 0 at formalgen_dyn/certificate.lean:169, but the advertised wear trajectory starts at s(0) = 0. The creep-only feasibility example also uses \u03ba = 0, below the certificate's lower bound of 1.",
+        "fix": "Distinguish the all-time coordinate identity from the domain-restricted morphism theorem in the paper. If claiming certificate coverage at insertion, emit a certificate admitting s = 0 and prove the core trajectory meets its domain conditions on the asserted interval."
+      },
+      {
+        "id": "B5",
+        "severity": "HIGH",
+        "location": "expected.json:11",
+        "witness": "SPEC.md:23 states a frozen relative linear-FV conservation limit of 1e-9, but expected.json and the executable combined conservation check use 1e-8. That is a tenfold relaxation of the specified linear gate, even though the recorded result passes the tighter limit.",
+        "fix": "Restore a separate 1e-9 linear conservation check and keep 1e-8 for Monod as specified. Regenerate the receipt."
+      }
+    ],
+    "advisories": [
+      "The Barrer SI conversion and the 10^11 scaling of Q_max are numerically consistent. Document that Holden\u2013Mertz Dk/t = 24.1 is in units of 10^-9 and that the stated pressure model gives Rc \u2248 3.992e-4 cm/Barrer before rounding.",
+      "The haptic meshes refine uniformly by r = 2 and the reported GCI is reproducible from the receipt. Describe the calculation as the difference of two static elastic endpoint solves. Rayleigh\u2013Ritz monotonicity of each endpoint does not imply monotonicity of their difference.",
+      "Both ODE integrators compute trajectories independently of the closed forms. Report direct vault error where the manuscript labels the metric as vault error. The current componentwise proxy understates it slightly, but the direct errors still pass.",
+      "The manuscript labels restricted references and explicitly separates model verification from clinical validation. Citation metadata was compared with the local registry where available, but full-text access and source-to-claim attribution were not independently verified offline."
+    ],
+    "summary": "P03 is blocked on the interpretation of the oxygen and optical results, the scope of the dynamical bridge, and the mismatch in the frozen linear conservation gate. The certificate wrappers match their recorded transformations, the stored audit reports only standard axioms, and the manuscript explicitly excludes overnight Ortho-K."
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "supplemental_barrer_si_exact",
+      "limit": 1e-12,
+      "metric": "abs_err",
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check_id": "jax_rk4_settling_accuracy",
+      "limit": 1e-08,
+      "metric": "max_abs_err_m",
+      "passed": true,
+      "value": 6.110563444128303e-16
+    },
+    {
+      "check_id": "jax_rk4_4th_order_ratio",
+      "limit": [
+        12.0,
+        20.0
+      ],
+      "metric": "err_ratio_400_800",
+      "passed": true,
+      "value": 13.659090909090908
+    },
+    {
+      "check_id": "scipy_dop853_cross_check",
+      "limit": 1e-09,
+      "metric": "max_abs_err_m",
+      "passed": true,
+      "value": 1.4484398923320096e-15
+    },
+    {
+      "check_id": "fv_linear_vs_lean_exact",
+      "limit": 0.0005,
+      "metric": "rel_err",
+      "passed": true,
+      "value": 3.789561257387201e-15
+    },
+    {
+      "check_id": "fv_linear_flux_conservation",
+      "limit": 1e-09,
+      "metric": "rel_imbalance",
+      "passed": true,
+      "value": 3.2566247447833995e-13
+    },
+    {
+      "check_id": "fv_monod_flux_conservation",
+      "limit": 1e-08,
+      "metric": "max_rel_imbalance",
+      "passed": true,
+      "value": 1.5572292690086212e-13
+    },
+    {
+      "check_id": "fv_monod_3grid_gci",
+      "limit": 0.005,
+      "metric": "gci_fine_rel",
+      "passed": true,
+      "value": 2.251609492989558e-06
+    },
+    {
+      "check_id": "fv_monod_closed_min_rel21",
+      "limit": 0.005,
+      "metric": "rel_change_21",
+      "passed": true,
+      "value": 0.0004828603452925545
+    },
+    {
+      "check_id": "monod_vs_linear_matched_divergence",
+      "limit": 5.0,
+      "metric": "max_matched_div_mmHg",
+      "passed": true,
+      "value": 17.62367788151598
+    },
+    {
+      "check_id": "ccx_haptic_3mesh_gci",
+      "limit": 0.01,
+      "metric": "gci_fine_rel",
+      "passed": true,
+      "value": 0.0021484039550813145
+    },
+    {
+      "check_id": "ccx_haptic_force_balance",
+      "limit": 0.005,
+      "metric": "max_rf_rel_err",
+      "passed": true,
+      "value": 3.878500539754589e-08
+    },
+    {
+      "check_id": "ccx_haptic_physiological_settle",
+      "limit": [
+        40.0,
+        180.0
+      ],
+      "metric": "s_inf_fine_um",
+      "passed": true,
+      "value": 71.72195486147905
+    },
+    {
+      "check_id": "jax_abcd_gullstrand_vault_shift",
+      "limit": 0.005,
+      "metric": "max_abs_err_D",
+      "passed": true,
+      "value": 7.355227538141662e-15
+    },
+    {
+      "check_id": "formalgen_dyn_accepted",
+      "limit": true,
+      "metric": "accepted",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "formalgen_o2_accepted",
+      "limit": true,
+      "metric": "accepted",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "lean_audit_and_wrappers",
+      "limit": true,
+      "metric": "passed",
+      "passed": true,
+      "value": true
+    }
+  ],
+  "command": [
+    "verify_p03.sh"
+  ],
+  "inputs": {
+    "expected.json": "e9a0cca4ef44cf0774d3bc894aaec39aff38088bfcd09816882bf2fa0ad69c82",
+    "formalgen_p03.py": "1feffe242e18fef03ddeb7f4798256dc03b23e60da6e0484ad073c1419d8f17e"
+  },
+  "kind": "full_replay",
+  "metrics": {
+    "baseline_final_h_um": "210.5",
+    "baseline_final_s_um": "99.5",
+    "baseline_final_v_um": "111.0",
+    "bridge_p03_theorems": 6,
+    "core_p03_theorems": 11,
+    "core_tear_theorems": 7,
+    "fg_dyn_axioms_audited": 96,
+    "fg_dyn_theorems": 51,
+    "fg_o2_axioms_audited": 69,
+    "fg_o2_theorems": 38,
+    "fv_linear_flux_imbalance": "3.26e-13",
+    "fv_linear_p_surf_mmHg": "58.12",
+    "fv_linear_rel_err_pct": "0.000000",
+    "fv_monod_flux_imbalance": "1.56e-13",
+    "gullstrand_max_err_D": "7.36e-15",
+    "gullstrand_norm_300_D": "-0.417",
+    "gullstrand_on_eye_norm_300_D": "-0.014",
+    "gullstrand_on_eye_steep_300_D": "-0.021",
+    "gullstrand_steep_300_D": "-0.629",
+    "h0_min_ccx_um": "171.5",
+    "h0_min_um": "305.4",
+    "haptic_asym_ratio": "1.0046",
+    "haptic_coarse_um": "70.21",
+    "haptic_extrap_um": "71.85",
+    "haptic_fine_um": "71.72",
+    "haptic_gci_fine_pct": "0.215",
+    "haptic_gci_med_pct": "0.786",
+    "haptic_med_um": "71.40",
+    "haptic_obs_order": "1.86",
+    "haptic_rf_err_pct": "0.00000",
+    "haptic_u_inst_fine_um": "10.93",
+    "haptic_u_relax_fine_um": "82.65",
+    "linear_closed_300_surf_mmHg": "21.8",
+    "linear_matched_closed_300_surf_mmHg": "36.4",
+    "linear_matched_open_std_300_mmHg": "73.2",
+    "linear_open_std_300_mmHg": "58.1",
+    "max_complete_div_mmHg": "28.6",
+    "max_complete_div_regime": "thin_highdk_open",
+    "max_complete_div_vault_um": "200",
+    "max_matched_div_mmHg": "17.6",
+    "max_matched_div_regime": "std_closed",
+    "max_matched_div_vault_um": "500",
+    "monod_asym_ratio": "1.0000",
+    "monod_closed_300_min_mmHg": "1.25",
+    "monod_closed_300_surf_mmHg": "22.1",
+    "monod_closed_min_coarse_mmHg": "1.2473",
+    "monod_closed_min_fine_mmHg": "1.2472",
+    "monod_closed_min_med_mmHg": "1.2478",
+    "monod_closed_min_rel21_pct": "0.048",
+    "monod_coarse_mmHg": "82.8699",
+    "monod_extrap_mmHg": "82.8676",
+    "monod_fine_mmHg": "82.8677",
+    "monod_gci_fine_pct": "0.0002",
+    "monod_gci_med_pct": "0.0009",
+    "monod_med_mmHg": "82.8681",
+    "monod_obs_order": "2.00",
+    "monod_open_std_300_mmHg": "82.9",
+    "monod_open_thin_300_mmHg": "93.9",
+    "rk4_800_max_err_um": "6.11e-10",
+    "rk4_ratio_400_800": "13.66",
+    "scipy_max_err_um": "1.45e-09",
+    "win_250_160_ccx_width_um": "36.1",
+    "win_250_160_max_um": "207.6",
+    "win_250_160_width_um": "-97.8",
+    "win_450_100_max_um": "-27.4",
+    "win_450_100_width_um": "-332.8"
+  },
+  "outputs": {
+    "fig1_p03_settling_window.png": "38a88bba0fe7f52a2acc4f8d30acc0f75f6f8118f34007e193537cd8da3888b1",
+    "fig2_p03_monod_vs_lumped.png": "fb030613a5c291cc57a789818c9e689b1da21ae7d0a988337cc51b440059d5f6",
+    "formalgen_dyn_cert": "a87bb087c716a7380ab6addacdf0962c60c66ed175e0ad63a6cf26f202c1f084",
+    "formalgen_o2_cert": "dc1e76fa0314a06caca006bb8f2821fb7458fdf62cfee279e0ac6e47132c05fb",
+    "lean_audit.json": "ef4c1f6101d5fcffef65fc27aaf62a80cf0915f91a965c752f6a40759b147fd1",
+    "paper.pdf": "6e11853223461f040de80c6bb23477136bac233f1a4982d27e930dc320078ff9",
+    "results.json": "360c63a3ef7ee99b67fd61b7576caa9056e1179e7ec6dc378531592ad0d8e0ea"
+  },
+  "project": "P03",
+  "receipt_sha256": "94ab1de9ced4d4fe7a06bf7457bdf67d677daafe628125bee435a1be07f6bb1d",
+  "run_id": "p03_full_verify",
+  "schema": "optoformal.receipt.v1",
+  "vendor": {
+    "vendor_clean": true,
+    "vendor_commit": "84c9d2a565a9c4be022d13d3ca33522b044030e4"
+  }
+}

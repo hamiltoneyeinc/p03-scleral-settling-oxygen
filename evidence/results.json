@@ -1,0 +1,826 @@
+{
+  "baseline_final_h_um": "210.5",
+  "baseline_final_s_um": "99.5",
+  "baseline_final_v_um": "111.0",
+  "bridge_p03_theorems": 6,
+  "checks": [
+    {
+      "check_id": "supplemental_barrer_si_exact",
+      "limit": 1e-12,
+      "metric": "abs_err",
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check_id": "jax_rk4_settling_accuracy",
+      "limit": 1e-08,
+      "metric": "max_abs_err_m",
+      "passed": true,
+      "value": 6.110563444128303e-16
+    },
+    {
+      "check_id": "jax_rk4_4th_order_ratio",
+      "limit": [
+        12.0,
+        20.0
+      ],
+      "metric": "err_ratio_400_800",
+      "passed": true,
+      "value": 13.659090909090908
+    },
+    {
+      "check_id": "scipy_dop853_cross_check",
+      "limit": 1e-09,
+      "metric": "max_abs_err_m",
+      "passed": true,
+      "value": 1.4484398923320096e-15
+    },
+    {
+      "check_id": "fv_linear_vs_lean_exact",
+      "limit": 0.0005,
+      "metric": "rel_err",
+      "passed": true,
+      "value": 3.789561257387201e-15
+    },
+    {
+      "check_id": "fv_linear_flux_conservation",
+      "limit": 1e-09,
+      "metric": "rel_imbalance",
+      "passed": true,
+      "value": 3.2566247447833995e-13
+    },
+    {
+      "check_id": "fv_monod_flux_conservation",
+      "limit": 1e-08,
+      "metric": "max_rel_imbalance",
+      "passed": true,
+      "value": 1.5572292690086212e-13
+    },
+    {
+      "check_id": "fv_monod_3grid_gci",
+      "limit": 0.005,
+      "metric": "gci_fine_rel",
+      "passed": true,
+      "value": 2.251609492989558e-06
+    },
+    {
+      "check_id": "fv_monod_closed_min_rel21",
+      "limit": 0.005,
+      "metric": "rel_change_21",
+      "passed": true,
+      "value": 0.0004828603452925545
+    },
+    {
+      "check_id": "monod_vs_linear_matched_divergence",
+      "limit": 5.0,
+      "metric": "max_matched_div_mmHg",
+      "passed": true,
+      "value": 17.62367788151598
+    },
+    {
+      "check_id": "ccx_haptic_3mesh_gci",
+      "limit": 0.01,
+      "metric": "gci_fine_rel",
+      "passed": true,
+      "value": 0.0021484039550813145
+    },
+    {
+      "check_id": "ccx_haptic_force_balance",
+      "limit": 0.005,
+      "metric": "max_rf_rel_err",
+      "passed": true,
+      "value": 3.878500539754589e-08
+    },
+    {
+      "check_id": "ccx_haptic_physiological_settle",
+      "limit": [
+        40.0,
+        180.0
+      ],
+      "metric": "s_inf_fine_um",
+      "passed": true,
+      "value": 71.72195486147905
+    },
+    {
+      "check_id": "jax_abcd_gullstrand_vault_shift",
+      "limit": 0.005,
+      "metric": "max_abs_err_D",
+      "passed": true,
+      "value": 7.355227538141662e-15
+    }
+  ],
+  "core_p03_theorems": 11,
+  "core_tear_theorems": 7,
+  "fg_dyn_axioms_audited": 96,
+  "fg_dyn_theorems": 51,
+  "fg_o2_axioms_audited": 69,
+  "fg_o2_theorems": 38,
+  "fv_linear_flux_imbalance": "3.26e-13",
+  "fv_linear_p_surf_mmHg": "58.12",
+  "fv_linear_rel_err_pct": "0.000000",
+  "fv_monod_flux_imbalance": "1.56e-13",
+  "gci_haptic": {
+    "abs_change_21": 0.32575621812915756,
+    "asymptotic_ratio": 1.004562654935684,
+    "f_coarse": 70.20959263024282,
+    "f_extrap": 71.84522504667149,
+    "f_fine": 71.72195486147905,
+    "f_medium": 71.39619864334989,
+    "gci_fine_abs": 0.1540877314905651,
+    "gci_fine_rel": 0.0021484039550813145,
+    "gci_med_rel": 0.007861525050595841,
+    "monotone": true,
+    "observed_order": 1.8649763760130111,
+    "rel_change_21": 0.004541931668738119,
+    "status": "converged"
+  },
+  "gci_monod": {
+    "abs_change_21": 0.00044813274082855514,
+    "asymptotic_ratio": 0.9999945922196474,
+    "f_coarse": 82.86994118342899,
+    "f_extrap": 82.86755026925896,
+    "f_fine": 82.86769953781811,
+    "f_medium": 82.86814767055894,
+    "gci_fine_abs": 0.00018658569894155767,
+    "gci_fine_rel": 2.251609492989558e-06,
+    "gci_med_rel": 9.01132275752019e-06,
+    "monotone": true,
+    "observed_order": 2.000790058393972,
+    "rel_change_21": 5.407809596838657e-06,
+    "status": "converged"
+  },
+  "gullstrand_cases": [
+    {
+      "abs_err_D": 2.0816681711721685e-15,
+      "case": "normal_cornea",
+      "df_in_air_jax_abcd_D": -0.13889381001311207,
+      "df_in_air_lean_D": -0.13889381001311,
+      "df_on_eye_interface_jax_D": -0.004625856767726866,
+      "dv_um": 100.0
+    },
+    {
+      "abs_err_D": 5.2735593669694936e-15,
+      "case": "normal_cornea",
+      "df_in_air_jax_abcd_D": -0.27778762002621465,
+      "df_in_air_lean_D": -0.27778762002621993,
+      "df_on_eye_interface_jax_D": -0.00925171353545462,
+      "dv_um": 200.0
+    },
+    {
+      "abs_err_D": 3.0531133177191805e-15,
+      "case": "normal_cornea",
+      "df_in_air_jax_abcd_D": -0.4166814300393268,
+      "df_in_air_lean_D": -0.41668143003932984,
+      "df_on_eye_interface_jax_D": -0.013877570303180597,
+      "dv_um": 300.0
+    },
+    {
+      "abs_err_D": 3.164135620181696e-15,
+      "case": "steep_keratoconus",
+      "df_in_air_jax_abcd_D": -0.2096848486649563,
+      "df_in_air_lean_D": -0.20968484866495313,
+      "df_on_eye_interface_jax_D": -0.006983551507407704,
+      "dv_um": 100.0
+    },
+    {
+      "abs_err_D": 6.661338147750939e-15,
+      "case": "steep_keratoconus",
+      "df_in_air_jax_abcd_D": -0.4193696973299128,
+      "df_in_air_lean_D": -0.41936969732990614,
+      "df_on_eye_interface_jax_D": -0.013967103014813631,
+      "dv_um": 200.0
+    },
+    {
+      "abs_err_D": 1.5543122344752192e-15,
+      "case": "steep_keratoconus",
+      "df_in_air_jax_abcd_D": -0.6290545459948576,
+      "df_in_air_lean_D": -0.6290545459948591,
+      "df_on_eye_interface_jax_D": -0.020950654522221335,
+      "dv_um": 300.0
+    },
+    {
+      "abs_err_D": 7.355227538141662e-15,
+      "case": "oblate_post_graft",
+      "df_in_air_jax_abcd_D": -0.1116582901849652,
+      "df_in_air_lean_D": -0.11165829018495785,
+      "df_on_eye_interface_jax_D": -0.003718778088642516,
+      "dv_um": 100.0
+    },
+    {
+      "abs_err_D": 6.078471059822732e-15,
+      "case": "oblate_post_graft",
+      "df_in_air_jax_abcd_D": -0.22331658036992175,
+      "df_in_air_lean_D": -0.22331658036991567,
+      "df_on_eye_interface_jax_D": -0.00743755617728592,
+      "dv_um": 200.0
+    },
+    {
+      "abs_err_D": 4.9960036108132044e-15,
+      "case": "oblate_post_graft",
+      "df_in_air_jax_abcd_D": -0.3349748705548784,
+      "df_in_air_lean_D": -0.3349748705548734,
+      "df_on_eye_interface_jax_D": -0.011156334265928436,
+      "dv_um": 300.0
+    }
+  ],
+  "gullstrand_max_err_D": "7.36e-15",
+  "gullstrand_norm_300_D": "-0.417",
+  "gullstrand_on_eye_norm_300_D": "-0.014",
+  "gullstrand_on_eye_steep_300_D": "-0.021",
+  "gullstrand_steep_300_D": "-0.629",
+  "h0_min_ccx_um": "171.5",
+  "h0_min_um": "305.4",
+  "haptic_asym_ratio": "1.0046",
+  "haptic_coarse_um": "70.21",
+  "haptic_extrap_um": "71.85",
+  "haptic_fine_um": "71.72",
+  "haptic_gci_fine_pct": "0.215",
+  "haptic_gci_med_pct": "0.786",
+  "haptic_med_um": "71.40",
+  "haptic_obs_order": "1.86",
+  "haptic_rf_err_pct": "0.00000",
+  "haptic_rows": [
+    {
+      "mesh": "12x2",
+      "n_elems": 24,
+      "rf_rel_err": 3.878500539754589e-08,
+      "s_inf_um": 70.20959263024282,
+      "u_inst_um": 10.708572568432674,
+      "u_relax_um": 80.9181651986755
+    },
+    {
+      "mesh": "24x4",
+      "n_elems": 96,
+      "rf_rel_err": 3.878500539754589e-08,
+      "s_inf_um": 71.39619864334989,
+      "u_inst_um": 10.88294902290287,
+      "u_relax_um": 82.27914766625275
+    },
+    {
+      "mesh": "48x8",
+      "n_elems": 384,
+      "rf_rel_err": 3.878500539754589e-08,
+      "s_inf_um": 71.72195486147905,
+      "u_inst_um": 10.930075103166393,
+      "u_relax_um": 82.65202996464544
+    }
+  ],
+  "haptic_u_inst_fine_um": "10.93",
+  "haptic_u_relax_fine_um": "82.65",
+  "linear_closed_300_surf_mmHg": "21.8",
+  "linear_matched_closed_300_surf_mmHg": "36.4",
+  "linear_matched_open_std_300_mmHg": "73.2",
+  "linear_open_std_300_mmHg": "58.1",
+  "max_complete_div_mmHg": "28.6",
+  "max_complete_div_regime": "thin_highdk_open",
+  "max_complete_div_vault_um": "200",
+  "max_matched_div_mmHg": "17.6",
+  "max_matched_div_regime": "std_closed",
+  "max_matched_div_vault_um": "500",
+  "monod_asym_ratio": "1.0000",
+  "monod_closed_300_min_mmHg": "1.25",
+  "monod_closed_300_surf_mmHg": "22.1",
+  "monod_closed_min_coarse_mmHg": "1.2473",
+  "monod_closed_min_fine_mmHg": "1.2472",
+  "monod_closed_min_med_mmHg": "1.2478",
+  "monod_closed_min_rel21_pct": "0.048",
+  "monod_coarse_mmHg": "82.8699",
+  "monod_extrap_mmHg": "82.8676",
+  "monod_fine_mmHg": "82.8677",
+  "monod_gci_fine_pct": "0.0002",
+  "monod_gci_med_pct": "0.0009",
+  "monod_med_mmHg": "82.8681",
+  "monod_obs_order": "2.00",
+  "monod_open_std_300_mmHg": "82.9",
+  "monod_open_thin_300_mmHg": "93.9",
+  "o2_sweep": {
+    "std_closed": [
+      {
+        "dk_t_eff_units": 33.80281690140845,
+        "flux_uL_cm2_h": 2.5051409372610185,
+        "linear_matched_p_surf_mmHg": 41.862874251497004,
+        "linear_p_surf_mmHg": 31.616766467065865,
+        "monod_p_min_cornea_mmHg": 2.565538931984808,
+        "monod_p_surf_mmHg": 34.41377239056327,
+        "vault_um": 50.0
+      },
+      {
+        "dk_t_eff_units": 27.906976744186046,
+        "flux_uL_cm2_h": 2.378666360440931,
+        "linear_matched_p_surf_mmHg": 40.398901098901106,
+        "linear_p_surf_mmHg": 29.010989010989015,
+        "monod_p_min_cornea_mmHg": 2.172785510595715,
+        "monod_p_surf_mmHg": 31.323459838203636,
+        "vault_um": 100.0
+      },
+      {
+        "dk_t_eff_units": 23.76237623762376,
+        "flux_uL_cm2_h": 2.259805862280888,
+        "linear_matched_p_surf_mmHg": 39.15786802030457,
+        "linear_p_surf_mmHg": 26.80203045685279,
+        "monod_p_min_cornea_mmHg": 1.8611853767881015,
+        "monod_p_surf_mmHg": 28.583287952503756,
+        "vault_um": 150.0
+      },
+      {
+        "dk_t_eff_units": 20.68965517241379,
+        "flux_uL_cm2_h": 2.1485291776460986,
+        "linear_matched_p_surf_mmHg": 38.09245283018868,
+        "linear_p_surf_mmHg": 24.90566037735849,
+        "monod_p_min_cornea_mmHg": 1.6125141710669268,
+        "monod_p_surf_mmHg": 26.154006411231837,
+        "vault_um": 200.0
+      },
+      {
+        "dk_t_eff_units": 18.3206106870229,
+        "flux_uL_cm2_h": 2.044637968926268,
+        "linear_matched_p_surf_mmHg": 37.16784140969163,
+        "linear_p_surf_mmHg": 23.259911894273124,
+        "monod_p_min_cornea_mmHg": 1.4128391487665684,
+        "monod_p_surf_mmHg": 23.9991233878036,
+        "vault_um": 250.0
+      },
+      {
+        "dk_t_eff_units": 16.43835616438356,
+        "flux_uL_cm2_h": 1.9478192906891696,
+        "linear_matched_p_surf_mmHg": 36.35785123966942,
+        "linear_p_surf_mmHg": 21.81818181818182,
+        "monod_p_min_cornea_mmHg": 1.2477916142797156,
+        "monod_p_surf_mmHg": 22.08546106010919,
+        "vault_um": 300.0
+      },
+      {
+        "dk_t_eff_units": 14.906832298136644,
+        "flux_uL_cm2_h": 1.857690010667855,
+        "linear_matched_p_surf_mmHg": 35.64241245136187,
+        "linear_p_surf_mmHg": 20.544747081712064,
+        "monod_p_min_cornea_mmHg": 1.1124655018891207,
+        "monod_p_surf_mmHg": 20.383322717874158,
+        "vault_um": 350.0
+      },
+      {
+        "dk_t_eff_units": 13.636363636363635,
+        "flux_uL_cm2_h": 1.7738303967408484,
+        "linear_matched_p_surf_mmHg": 35.00588235294118,
+        "linear_p_surf_mmHg": 19.411764705882355,
+        "monod_p_min_cornea_mmHg": 1.001747932630416,
+        "monod_p_surf_mmHg": 18.86641784416587,
+        "vault_um": 400.0
+      },
+      {
+        "dk_t_eff_units": 12.565445026178008,
+        "flux_uL_cm2_h": 1.6958080710907453,
+        "linear_matched_p_surf_mmHg": 34.43588850174216,
+        "linear_p_surf_mmHg": 18.397212543554005,
+        "monod_p_min_cornea_mmHg": 0.9071530039674933,
+        "monod_p_surf_mmHg": 17.5116502802789,
+        "vault_um": 450.0
+      },
+      {
+        "dk_t_eff_units": 11.650485436893204,
+        "flux_uL_cm2_h": 1.6231943390772483,
+        "linear_matched_p_surf_mmHg": 33.92251655629139,
+        "linear_p_surf_mmHg": 17.483443708609272,
+        "monod_p_min_cornea_mmHg": 0.8278657341502726,
+        "monod_p_surf_mmHg": 16.29883867477541,
+        "vault_um": 500.0
+      }
+    ],
+    "std_open": [
+      {
+        "dk_t_eff_units": 28.235294117647058,
+        "flux_uL_cm2_h": 4.500043755387554,
+        "linear_matched_p_surf_mmHg": 93.52762430939228,
+        "linear_p_surf_mmHg": 82.20994475138123,
+        "monod_p_min_cornea_mmHg": 18.738468423860677,
+        "monod_p_surf_mmHg": 110.72873620277875,
+        "vault_um": 50.0
+      },
+      {
+        "dk_t_eff_units": 24.0,
+        "flux_uL_cm2_h": 4.367615713043758,
+        "linear_matched_p_surf_mmHg": 88.21428571428572,
+        "linear_p_surf_mmHg": 75.91836734693878,
+        "monod_p_min_cornea_mmHg": 17.57727018317195,
+        "monod_p_surf_mmHg": 104.44889221013456,
+        "vault_um": 100.0
+      },
+      {
+        "dk_t_eff_units": 20.869565217391305,
+        "flux_uL_cm2_h": 4.24144682358441,
+        "linear_matched_p_surf_mmHg": 83.6563981042654,
+        "linear_p_surf_mmHg": 70.521327014218,
+        "monod_p_min_cornea_mmHg": 16.403997726989555,
+        "monod_p_surf_mmHg": 98.54555732497604,
+        "vault_um": 150.0
+      },
+      {
+        "dk_t_eff_units": 18.461538461538463,
+        "flux_uL_cm2_h": 4.120972062311651,
+        "linear_matched_p_surf_mmHg": 79.70353982300885,
+        "linear_p_surf_mmHg": 65.84070796460178,
+        "monod_p_min_cornea_mmHg": 15.220812069016658,
+        "monod_p_surf_mmHg": 92.99463332169783,
+        "vault_um": 200.0
+      },
+      {
+        "dk_t_eff_units": 16.551724137931032,
+        "flux_uL_cm2_h": 4.005682205805476,
+        "linear_matched_p_surf_mmHg": 76.24273858921163,
+        "linear_p_surf_mmHg": 61.742738589211626,
+        "monod_p_min_cornea_mmHg": 14.059918777347349,
+        "monod_p_surf_mmHg": 87.77500927756485,
+        "vault_um": 250.0
+      },
+      {
+        "dk_t_eff_units": 14.999999999999998,
+        "flux_uL_cm2_h": 3.895120025790009,
+        "linear_matched_p_surf_mmHg": 73.1875,
+        "linear_p_surf_mmHg": 58.125,
+        "monod_p_min_cornea_mmHg": 12.925735484220347,
+        "monod_p_surf_mmHg": 82.86814767055894,
+        "vault_um": 300.0
+      },
+      {
+        "dk_t_eff_units": 13.714285714285712,
+        "flux_uL_cm2_h": 3.7888781250875656,
+        "linear_matched_p_surf_mmHg": 70.47047970479704,
+        "linear_p_surf_mmHg": 54.90774907749078,
+        "monod_p_min_cornea_mmHg": 11.829151360554647,
+        "monod_p_surf_mmHg": 78.25767686453396,
+        "vault_um": 350.0
+      },
+      {
+        "dk_t_eff_units": 12.631578947368421,
+        "flux_uL_cm2_h": 3.6865980766834396,
+        "linear_matched_p_surf_mmHg": 68.03846153846155,
+        "linear_p_surf_mmHg": 52.027972027972034,
+        "monod_p_min_cornea_mmHg": 10.784741409134092,
+        "monod_p_surf_mmHg": 73.92897748034854,
+        "vault_um": 400.0
+      },
+      {
+        "dk_t_eff_units": 11.707317073170731,
+        "flux_uL_cm2_h": 3.5879703320265772,
+        "linear_matched_p_surf_mmHg": 65.84883720930233,
+        "linear_p_surf_mmHg": 49.435215946843854,
+        "monod_p_min_cornea_mmHg": 9.79935422239474,
+        "monod_p_surf_mmHg": 69.86875948316599,
+        "vault_um": 450.0
+      },
+      {
+        "dk_t_eff_units": 10.909090909090908,
+        "flux_uL_cm2_h": 3.492734153273112,
+        "linear_matched_p_surf_mmHg": 63.86708860759494,
+        "linear_p_surf_mmHg": 47.08860759493671,
+        "monod_p_min_cornea_mmHg": 8.87867688281938,
+        "monod_p_surf_mmHg": 66.06463961573257,
+        "vault_um": 500.0
+      }
+    ],
+    "thick_lowdk_open": [
+      {
+        "dk_t_eff_units": 19.512195121951223,
+        "flux_uL_cm2_h": 4.176518651911465,
+        "linear_matched_p_surf_mmHg": 81.48082191780824,
+        "linear_p_surf_mmHg": 67.94520547945207,
+        "monod_p_min_cornea_mmHg": 15.77128061643058,
+        "monod_p_surf_mmHg": 95.54261641376218,
+        "vault_um": 50.0
+      },
+      {
+        "dk_t_eff_units": 17.391304347826086,
+        "flux_uL_cm2_h": 4.058869167950616,
+        "linear_matched_p_surf_mmHg": 77.80256410256412,
+        "linear_p_surf_mmHg": 63.58974358974359,
+        "monod_p_min_cornea_mmHg": 14.599482424469391,
+        "monod_p_surf_mmHg": 90.1708396785627,
+        "vault_um": 100.0
+      },
+      {
+        "dk_t_eff_units": 15.686274509803921,
+        "flux_uL_cm2_h": 3.9461544359193796,
+        "linear_matched_p_surf_mmHg": 74.56746987951809,
+        "linear_p_surf_mmHg": 59.75903614457832,
+        "monod_p_min_cornea_mmHg": 13.448157066664187,
+        "monod_p_surf_mmHg": 85.1201818639412,
+        "vault_um": 150.0
+      },
+      {
+        "dk_t_eff_units": 14.285714285714286,
+        "flux_uL_cm2_h": 3.8379439805878066,
+        "linear_matched_p_surf_mmHg": 71.7,
+        "linear_p_surf_mmHg": 56.36363636363637,
+        "monod_p_min_cornea_mmHg": 12.335487941011902,
+        "monod_p_surf_mmHg": 80.37331148857116,
+        "vault_um": 200.0
+      },
+      {
+        "dk_t_eff_units": 13.114754098360656,
+        "flux_uL_cm2_h": 3.7338565653539266,
+        "linear_matched_p_surf_mmHg": 69.14086021505378,
+        "linear_p_surf_mmHg": 53.33333333333334,
+        "monod_p_min_cornea_mmHg": 11.269696782922148,
+        "monod_p_surf_mmHg": 75.91484358105512,
+        "vault_um": 250.0
+      },
+      {
+        "dk_t_eff_units": 12.121212121212123,
+        "flux_uL_cm2_h": 3.6335598219837264,
+        "linear_matched_p_surf_mmHg": 66.84285714285716,
+        "linear_p_surf_mmHg": 50.61224489795919,
+        "monod_p_min_cornea_mmHg": 10.254782662006772,
+        "monod_p_surf_mmHg": 71.73092074620237,
+        "vault_um": 300.0
+      },
+      {
+        "dk_t_eff_units": 11.267605633802816,
+        "flux_uL_cm2_h": 3.536770276095558,
+        "linear_matched_p_surf_mmHg": 64.76796116504855,
+        "linear_p_surf_mmHg": 48.15533980582524,
+        "monod_p_min_cornea_mmHg": 9.302459964261125,
+        "monod_p_surf_mmHg": 67.80878833236049,
+        "vault_um": 350.0
+      },
+      {
+        "dk_t_eff_units": 10.526315789473683,
+        "flux_uL_cm2_h": 3.4432529351579437,
+        "linear_matched_p_surf_mmHg": 62.885185185185186,
+        "linear_p_surf_mmHg": 45.925925925925924,
+        "monod_p_min_cornea_mmHg": 8.418469403379474,
+        "monod_p_surf_mmHg": 64.13638087778824,
+        "vault_um": 400.0
+      },
+      {
+        "dk_t_eff_units": 9.876543209876544,
+        "flux_uL_cm2_h": 3.352819564126549,
+        "linear_matched_p_surf_mmHg": 61.169026548672576,
+        "linear_p_surf_mmHg": 43.89380530973452,
+        "monod_p_min_cornea_mmHg": 7.606091383728635,
+        "monod_p_surf_mmHg": 60.70194975893518,
+        "vault_um": 450.0
+      },
+      {
+        "dk_t_eff_units": 9.302325581395348,
+        "flux_uL_cm2_h": 3.2653249744780624,
+        "linear_matched_p_surf_mmHg": 59.59830508474577,
+        "linear_p_surf_mmHg": 42.03389830508475,
+        "monod_p_min_cornea_mmHg": 6.862890777769698,
+        "monod_p_surf_mmHg": 57.49376812322053,
+        "vault_um": 500.0
+      }
+    ],
+    "thin_highdk_open": [
+      {
+        "dk_t_eff_units": 45.714285714285715,
+        "flux_uL_cm2_h": 4.8115250607789495,
+        "linear_matched_p_surf_mmHg": 108.72222222222223,
+        "linear_p_surf_mmHg": 100.2020202020202,
+        "monod_p_min_cornea_mmHg": 21.088230783039187,
+        "monod_p_surf_mmHg": 125.7633025820671,
+        "vault_um": 50.0
+      },
+      {
+        "dk_t_eff_units": 35.55555555555555,
+        "flux_uL_cm2_h": 4.663293567391229,
+        "linear_matched_p_surf_mmHg": 100.95871559633028,
+        "linear_p_surf_mmHg": 91.0091743119266,
+        "monod_p_min_cornea_mmHg": 20.040961061408233,
+        "monod_p_surf_mmHg": 118.56801900475489,
+        "vault_um": 100.0
+      },
+      {
+        "dk_t_eff_units": 29.090909090909093,
+        "flux_uL_cm2_h": 4.52276664967183,
+        "linear_matched_p_surf_mmHg": 94.5,
+        "linear_p_surf_mmHg": 83.36134453781513,
+        "monod_p_min_cornea_mmHg": 18.92739902043035,
+        "monod_p_surf_mmHg": 111.8138601159894,
+        "vault_um": 150.0
+      },
+      {
+        "dk_t_eff_units": 24.615384615384613,
+        "flux_uL_cm2_h": 4.389236267695902,
+        "linear_matched_p_surf_mmHg": 89.04263565891472,
+        "linear_p_surf_mmHg": 76.89922480620154,
+        "monod_p_min_cornea_mmHg": 17.77492628761454,
+        "monod_p_surf_mmHg": 105.46868795135062,
+        "vault_um": 200.0
+      },
+      {
+        "dk_t_eff_units": 21.333333333333336,
+        "flux_uL_cm2_h": 4.262065003271099,
+        "linear_matched_p_surf_mmHg": 84.37050359712231,
+        "linear_p_surf_mmHg": 71.36690647482015,
+        "monod_p_min_cornea_mmHg": 16.596988119011527,
+        "monod_p_surf_mmHg": 99.50436193657335,
+        "vault_um": 250.0
+      },
+      {
+        "dk_t_eff_units": 18.823529411764707,
+        "flux_uL_cm2_h": 4.14067803373409,
+        "linear_matched_p_surf_mmHg": 80.32550335570471,
+        "linear_p_surf_mmHg": 66.57718120805369,
+        "monod_p_min_cornea_mmHg": 15.41821401184119,
+        "monod_p_surf_mmHg": 93.89624429384243,
+        "vault_um": 300.0
+      },
+      {
+        "dk_t_eff_units": 16.84210526315789,
+        "flux_uL_cm2_h": 4.024557147661457,
+        "linear_matched_p_surf_mmHg": 76.78930817610063,
+        "linear_p_surf_mmHg": 62.38993710691825,
+        "monod_p_min_cornea_mmHg": 14.250053842955996,
+        "monod_p_surf_mmHg": 88.62275537709444,
+        "vault_um": 350.0
+      },
+      {
+        "dk_t_eff_units": 15.238095238095235,
+        "flux_uL_cm2_h": 3.9132366422371705,
+        "linear_matched_p_surf_mmHg": 73.67159763313609,
+        "linear_p_surf_mmHg": 58.69822485207101,
+        "monod_p_min_cornea_mmHg": 13.113295613334836,
+        "monod_p_surf_mmHg": 83.66495704254122,
+        "vault_um": 400.0
+      },
+      {
+        "dk_t_eff_units": 13.913043478260867,
+        "flux_uL_cm2_h": 3.8063009046450027,
+        "linear_matched_p_surf_mmHg": 70.90223463687151,
+        "linear_p_surf_mmHg": 55.418994413407816,
+        "monod_p_min_cornea_mmHg": 12.010242143122644,
+        "monod_p_surf_mmHg": 79.00614513297114,
+        "vault_um": 450.0
+      },
+      {
+        "dk_t_eff_units": 12.8,
+        "flux_uL_cm2_h": 3.7033833651531025,
+        "linear_matched_p_surf_mmHg": 68.42592592592592,
+        "linear_p_surf_mmHg": 52.48677248677249,
+        "monod_p_min_cornea_mmHg": 10.955544504828024,
+        "monod_p_surf_mmHg": 74.63143738817733,
+        "vault_um": 500.0
+      }
+    ]
+  },
+  "rk4_800_max_err_um": "6.11e-10",
+  "rk4_ratio_400_800": "13.66",
+  "scipy_max_err_um": "1.45e-09",
+  "win_250_160_ccx_width_um": "36.1",
+  "win_250_160_max_um": "207.6",
+  "win_250_160_width_um": "-97.8",
+  "win_450_100_max_um": "-27.4",
+  "win_450_100_width_um": "-332.8",
+  "window_curves": {
+    "250": [
+      {
+        "dk_L": 80.0,
+        "feasible": false,
+        "h0_max_um": 82.63157894736845,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -222.77583315304577
+      },
+      {
+        "dk_L": 100.0,
+        "feasible": false,
+        "h0_max_um": 132.63157894736844,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -172.77583315304577
+      },
+      {
+        "dk_L": 120.0,
+        "feasible": false,
+        "h0_max_um": 165.96491228070178,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -139.44249981971242
+      },
+      {
+        "dk_L": 140.0,
+        "feasible": false,
+        "h0_max_um": 189.7744360902256,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -115.6329760101886
+      },
+      {
+        "dk_L": 160.0,
+        "feasible": false,
+        "h0_max_um": 207.63157894736847,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -97.77583315304574
+      },
+      {
+        "dk_L": 180.0,
+        "feasible": false,
+        "h0_max_um": 221.52046783625735,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 250,
+        "window_width_um": -83.88694426415685
+      }
+    ],
+    "350": [
+      {
+        "dk_L": 80.0,
+        "feasible": false,
+        "h0_max_um": -17.36842105263159,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -322.7758331530458
+      },
+      {
+        "dk_L": 100.0,
+        "feasible": false,
+        "h0_max_um": 52.63157894736842,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -252.7758331530458
+      },
+      {
+        "dk_L": 120.0,
+        "feasible": false,
+        "h0_max_um": 99.29824561403511,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -206.10916648637908
+      },
+      {
+        "dk_L": 140.0,
+        "feasible": false,
+        "h0_max_um": 132.63157894736844,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -172.77583315304577
+      },
+      {
+        "dk_L": 160.0,
+        "feasible": false,
+        "h0_max_um": 157.63157894736844,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -147.77583315304577
+      },
+      {
+        "dk_L": 180.0,
+        "feasible": false,
+        "h0_max_um": 177.0760233918129,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 350,
+        "window_width_um": -128.3313887086013
+      }
+    ],
+    "450": [
+      {
+        "dk_L": 80.0,
+        "feasible": false,
+        "h0_max_um": -117.3684210526316,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -422.7758331530458
+      },
+      {
+        "dk_L": 100.0,
+        "feasible": false,
+        "h0_max_um": -27.36842105263157,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -332.77583315304577
+      },
+      {
+        "dk_L": 120.0,
+        "feasible": false,
+        "h0_max_um": 32.63157894736841,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -272.7758331530458
+      },
+      {
+        "dk_L": 140.0,
+        "feasible": false,
+        "h0_max_um": 75.48872180451129,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -229.91869029590293
+      },
+      {
+        "dk_L": 160.0,
+        "feasible": false,
+        "h0_max_um": 107.63157894736842,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -197.77583315304577
+      },
+      {
+        "dk_L": 180.0,
+        "feasible": false,
+        "h0_max_um": 132.63157894736844,
+        "h0_min_um": 305.4074121004142,
+        "tL_um": 450,
+        "window_width_um": -172.77583315304577
+      }
+    ]
+  }
+}
