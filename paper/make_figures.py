@@ -360,14 +360,15 @@ def fig1_settling_window():
     add_grid(ax)
     ax.legend(loc="upper right", **LEGEND)
 
-    # (b) Linear-model oxygen ceiling against lens permeability, with both vault floors
+    # (b) Linear-model oxygen ceiling against lens permeability, with both vault floors (full precision)
     ax = add_axes_inches(fig, 4.00, 0.48, 1.90, 2.25)
-    heavy, creep_floor = float(results["h0_min_um"]), float(results["h0_min_ccx_um"])
+    heavy = vault_floor_um(KAPPA, 1e6 * S_INF_M)
+    creep_floor = vault_floor_um(KAPPA_LOW, results["haptic_rows"][2]["s_inf_um"])
     budget = R_CORNEA * (P_OPEN - P_STAR) / P_STAR
     crossing = 1e-4 * 250 / (budget - 1e-4 * creep_floor / DK_TEAR)  # Dk at which the thin lens meets the creep floor
     dk_open = np.linspace(crossing, 180.0, 121)
     ax.fill_between(dk_open, creep_floor, ceiling_um(250, dk_open), color=GREEN, alpha=0.25, linewidth=0, zorder=1.5,
-                    label="Feasible")
+                    label="250 µm, mostly creep")
     dk_grid = np.linspace(80.0, 180.0, 201)
     for thickness, style in LENS_STYLE.items():
         rows = results["window_curves"][str(thickness)]

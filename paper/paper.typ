@@ -156,7 +156,7 @@
     "CalculiX finite element",
   ),
   abstract: [
-    A scleral lens must vault the cornea all day, but a deep tear reservoir slows oxygen delivery. We ask when one initial vault can satisfy both a clearance floor and an oxygen floor. Lean 4 proofs linked to FormalGen show that, for monotone settling and linear oxygen uptake, both floors hold throughout wear exactly when the vault clears its floor at the end and does not exceed an oxygen ceiling at insertion. In a heavy 8-hour settling scenario, the initial vault must be at least #R(data, "h0_min_um")~µm. The linear ceiling of a thin, highly permeable lens (250 µm, Dk 160) is only #R(data, "win_250_160_max_um")~µm, so no vault works. If creep dominates, with an amplitude of #R(data, "haptic_fine_um")~µm from a finite-element haptic model, a window of #R(data, "win_250_160_ccx_width_um")~µm opens. Saturating Monod uptake changes the predicted surface oxygen tension by up to #R(data, "max_matched_div_mmHg")~mmHg. With it, the same lens stays above the 76 mmHg floor at #thin_monod.first()~µm, so the collapse depends on the linear criterion. In closed-eye wear, modeled interior oxygen falls to #R(data, "monod_closed_300_min_mmHg")~mmHg. Settling by 300 µm on a steep cornea shifts tear-lens power by #signed(R(data, "gullstrand_steep_300_D"))~D in air but only #signed(R(data, "gullstrand_on_eye_steep_300_D"))~D between lens and cornea. The models establish neither human edema thresholds nor patient settling curves. Clinical use requires serial optical coherence tomography and pachymetry. Overnight orthokeratology is outside the scope.
+    A scleral lens must vault the cornea all day, but a deep tear reservoir slows oxygen delivery. We ask when one initial vault can satisfy both a clearance floor and an oxygen floor. Lean 4 proofs linked to FormalGen show that, for monotone settling and linear oxygen uptake, both floors hold throughout wear exactly when the vault clears its floor at the end and does not exceed an oxygen ceiling at insertion. In a heavy 8-hour settling scenario, the initial vault must be at least about #R(data, "h0_min_um")~µm (#fixed(heavy_floor, 2)~µm). The linear ceiling of a thin, highly permeable lens (250 µm, Dk 160) is only #R(data, "win_250_160_max_um")~µm, so no vault works. If creep dominates, with an amplitude of #R(data, "haptic_fine_um")~µm from a finite-element haptic model, a window of #R(data, "win_250_160_ccx_width_um")~µm opens. Replacing the lumped corneal resistance with a spatially resolved finite-volume cornea using saturating Monod uptake at matched aqueous tension changes the predicted surface oxygen tension by up to #R(data, "max_matched_div_mmHg")~mmHg. With it, the same lens stays above the 76 mmHg floor at #thin_monod.first()~µm, so the collapse depends on the linear criterion. In closed-eye wear, modeled interior oxygen falls to #R(data, "monod_closed_300_min_mmHg")~mmHg. Settling by 300 µm on a steep cornea shifts tear-lens power by #signed(R(data, "gullstrand_steep_300_D"))~D in air but only #signed(R(data, "gullstrand_on_eye_steep_300_D"))~D between lens and cornea. The models establish neither human edema thresholds nor patient settling curves. Clinical use requires serial optical coherence tomography and pachymetry. Overnight orthokeratology is outside the scope.
   ],
 )
 
@@ -174,7 +174,7 @@ The study covers scleral lenses only. Overnight orthokeratology changes refracti
 
 #figure(
   image("figures/fig1_settling_window.pdf", width: 100%),
-  caption: [Settling and the linear oxygen ceiling. (a) Film gap, conjunctival creep, and apical vault over 8 hours for the baseline heavy case. The dotted line is the 100 µm clearance floor. (b) Largest initial vault that keeps the surface tension at or above 76 mmHg under the zero-base linear model, for three lens thicknesses. Horizontal lines mark the smallest initial vault for heavy (#R(data, "h0_min_um")~µm) and creep-dominated (#R(data, "h0_min_ccx_um")~µm) settling. Designs in the shaded region satisfy both floors when creep dominates. Every ceiling lies below the heavy-settling line.],
+  caption: [Settling and the linear oxygen ceiling. (a) Film gap, conjunctival creep, and apical vault over 8 hours for the baseline heavy case. The dotted line is the 100 µm clearance floor. (b) Largest initial vault that keeps the surface tension at or above 76 mmHg under the zero-base linear model, for three lens thicknesses. Horizontal lines mark the smallest initial vault for heavy (about #R(data, "h0_min_um")~µm) and creep-dominated (about #R(data, "h0_min_ccx_um")~µm) settling. The shaded region marks initial vaults where the 250 µm lens satisfies both floors when creep dominates; each thickness uses its own ceiling curve (the 350 µm lens crosses into feasibility only at Dk 180). Every ceiling lies below the heavy-settling line.],
 ) <fig:window>
 
 = Formal Models
@@ -198,7 +198,7 @@ The same composition carries the thick tear-lens power $F_"tear" = F_1 + F_2 - (
 FormalGen @marom2026 compiles such models into Lean 4 proofs and audits their axioms. Unmodified upstream FormalGen (commit `84c9d2a5`, Apache-2.0) accepts two compositions under Lean 4.12.0 (`accepted = True`):
 
 + *Settling* (`continuous_chain`). The map $(h, s) |-> (d, w) = (s_infinity - s, 1\/h^2)$ carries the nonlinear system to the linear system $dot(d) = -d\/tau$, $dot(w) = 2 kappa$. The artifact contains #R(data, "fg_dyn_theorems") theorems and audits the axioms of #R(data, "fg_dyn_axioms_audited") declarations. They cover finite derivatives, commutation of the two vector fields (`DynMorC.ofDerivOn`), and the mapping of trajectories.
-+ *Oxygen and tear power* (`static_maps`). Three maps compute $R_e$, then $J$, then $p_s$ and $F_"tear"$ in exact SI units, with 1 Barrer $= 7.500615758456563 times 10^(-18)$ m²/(s·Pa). The artifact contains #R(data, "fg_o2_theorems") theorems and audits #R(data, "fg_o2_axioms_audited") declarations.
++ *Oxygen and tear power* (`static_maps`). Three maps compute $R_e$ (`map_0`), flux $J$ together with tear power $F_"tear"$ (`map_1`), and surface tension $p_s$ while passing $F_"tear"$ through (`map_2`) in exact SI units, with 1 Barrer $= 7.500615758456563 times 10^(-18)$ m²/(s·Pa). The artifact contains #R(data, "fg_o2_theorems") theorems and audits #R(data, "fg_o2_axioms_audited") declarations.
 
 The audited declarations include #dyn_upstream and #o2_upstream from FormalGen's own library. All proofs use only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`, and none contains `sorry`. Both artifacts also check domains, units, and equality with a frozen reference formula. They do not bound any clinical error.
 
@@ -216,9 +216,9 @@ The module `Projects.P03` imports both artifacts through namespace wrappers whos
     table.header([*Lean theorem*], [*Proved statement*]),
     midrule,
     [`stefanGap_unique` \ `conjSettle_unique`],
-    [For $h_0 > 0$ and $kappa >= 0$, every positive solution of the film equation on $[0, T]$ equals $h(t)$. For $tau > 0$, every solution of the creep equation on the whole real line with $s(0) = 0$ equals $s(t)$.],
+    [For $h_0 > 0$ and $kappa >= 0$, every positive solution of the film equation on $[0, T]$ with $h(0) = h_0$ equals $h(t)$. For $tau > 0$, every solution of the creep equation on the whole real line with $s(0) = 0$ equals $s(t)$.],
     [`vault_horizon_iff`],
-    [For $h_0 > 0$, $kappa >= 0$, $s_infinity >= 0$, and $tau > 0$, the vault satisfies $v(t) >= v_"min"$ on all of $[0, T]$ if and only if $v(T) >= v_"min"$.],
+    [For $h_0 > 0$, $kappa >= 0$, $s_infinity >= 0$, $tau > 0$, and $T >= 0$, the vault satisfies $v(t) >= v_"min"$ on all of $[0, T]$ if and only if $v(T) >= v_"min"$.],
     [`oxygen_floor_iff` \ `bridge_p03_o2_floor_iff`],
     [If $p_b < p^* < p_e$ and $R_e, R_c > 0$, then $p_s >= p^*$ if and only if $R_e <= R_c (p_e - p^*)\/(p^* - p_b)$. The bridge states this on FormalGen's composition.],
     [`safe_vault_window_iff`],
@@ -276,7 +276,7 @@ If the radicand is not positive, no initial vault meets the clearance floor. Thi
 
 The corneal resistance $R_c$ is calibrated to the daily-wear criterion of #cite(<holden1984>, form: "prose"), $"Dk"\/t = 24.1 times 10^(-9)$ (cm/s)(mL O#sub[2]/(mL·mmHg)), at a surface tension of 76 mmHg in the open eye with $p_b = 0$. This gives $R_c = #fixed(1e4 * exact_rc, 3) times 10^(-4)$ cm/Barrer, which the study rounds to $4.0 times 10^(-4)$. Rounding raises every ceiling below by about #fixed(rounding_um, 1)~µm.
 
-The linear model draws oxygen in proportion to the surface tension. Corneal metabolism instead saturates. We therefore solve steady one-dimensional diffusion through lens, tears, and cornea with the Monod uptake $Q = Q_"max" p\/(K_m + p)$ @chhabra2009, using a conservative finite-volume scheme. Two linear comparators separate two effects. The matched comparator uses the same aqueous tension as the Monod model, so only the uptake law differs. The zero-base comparator is the complete calibrated model.
+The linear model terminates the tear layer at a lumped corneal resistance with flux $(p_s - p_b) \/ R_c$. Corneal metabolism instead saturates across a finite tissue thickness. We therefore solve steady one-dimensional diffusion through lens, tears, and a spatially resolved cornea with distributed Monod uptake $Q = Q_"max" p\/(K_m + p)$ @chhabra2009, using a conservative finite-volume scheme. Two linear comparators separate the posterior boundary from the corneal transport model. The matched comparator shares the aqueous tension $p_b = p_"aq"$ with the Monod solver, so it contrasts lumped linear corneal resistance against spatially resolved corneal diffusion with saturating Monod consumption. The zero-base comparator is the complete calibrated model.
 
 == Haptic Indentation Model
 
@@ -304,7 +304,7 @@ On the finest mesh, the indentations are #R(data, "haptic_u_inst_fine_um") and #
     [SciPy `DOP853` vault error],
     [#sci(R(data, "scipy_max_err_um"))~µm],
     [#pow10(gate("scipy_dop853_cross_check").limit)~m],
-    [Finite-volume solver with linear uptake, $p_s =$ #R(data, "fv_linear_p_surf_mmHg")~mmHg],
+    [Finite-volume solver with linear uptake (80 cells/layer), $p_s =$ #R(data, "fv_linear_p_surf_mmHg")~mmHg],
     [Relative error #sci_float(gate("fv_linear_vs_lean_exact").value)],
     [#pct(gate("fv_linear_vs_lean_exact").limit)%],
     [Flux imbalance, linear uptake],
@@ -329,7 +329,7 @@ On the finest mesh, the indentations are #R(data, "haptic_u_inst_fine_um") and #
     columns: (1.5fr, 1fr, 1fr, 1.1fr),
     align: (left, center, center, center),
     toprule,
-    table.header([*Quantity*], [*Haptic creep \ (µm)*], [*Open-eye surface \ tension (mmHg)*], [*Closed-eye interior \ minimum (mmHg)*]),
+    table.header([*Quantity*], [*Haptic creep \ (µm)*], [*Open-eye surface \ tension (mmHg)*], [*Closed-eye cell-center \ minimum (mmHg)*]),
     midrule,
     [Coarse grid], R(data, "haptic_coarse_um"), R(data, "monod_coarse_mmHg"), R(data, "monod_closed_min_coarse_mmHg"),
     [Medium grid], R(data, "haptic_med_um"), R(data, "monod_med_mmHg"), R(data, "monod_closed_min_med_mmHg"),
@@ -343,7 +343,7 @@ On the finest mesh, the indentations are #R(data, "haptic_u_inst_fine_um") and #
     [Medium-to-fine change (%)], [#fixed(100 * data.gci_haptic.rel_change_21, 3)], [#fixed(100 * data.gci_monod.rel_change_21, 4)], R(data, "monod_closed_min_rel21_pct"),
     bottomrule,
   ),
-  caption: [Three-grid convergence with refinement ratio 2. The haptic meshes have #data.haptic_rows.map(r => str(r.n_elems)).join(", ", last: ", and ") elements. The oxygen grids have 40, 80, and 160 cells per layer, for the 350 µm lens at a 300 µm vault. GCI is the grid convergence index. Its limits are #pct(gate("ccx_haptic_3mesh_gci").limit)% (haptic) and #pct(gate("fv_monod_3grid_gci").limit)% (open eye). The closed-eye minimum changes only in the fourth digit but not monotonically, so it has a limit on change (#pct(gate("fv_monod_closed_min_rel21").limit)%) and no GCI.],
+  caption: [Three-grid convergence with refinement ratio 2. The haptic meshes have #data.haptic_rows.map(r => str(r.n_elems)).join(", ", last: ", and ") elements. The oxygen grids have 40, 80, and 160 cells per layer, for the 350 µm lens at a 300 µm vault. GCI is the grid convergence index. Its limits are #pct(gate("ccx_haptic_3mesh_gci").limit)% (haptic) and #pct(gate("fv_monod_3grid_gci").limit)% (open eye). The closed-eye cell-center minimum changes only in the fourth digit but not monotonically, so it has a limit on change (#pct(gate("fv_monod_closed_min_rel21").limit)%) and no GCI.],
 ) <tbl:mesh>
 
 All oxygen sweeps use the medium grid, and the haptic result uses the fine mesh. Energy arguments make each elastic solution converge monotonically, but they do not guarantee the same for a difference of two solutions. The observed convergence of $s_infinity$ is therefore empirical.
@@ -352,7 +352,7 @@ All oxygen sweeps use the medium grid, and the haptic result uses the fine mesh.
 
 == Safe-Vault Windows
 
-In the baseline heavy case, the film gap falls from #um(fp.h0_baseline_m) to #R(data, "baseline_final_h_um")~µm in 8 hours, while creep reaches #R(data, "baseline_final_s_um")~µm. The remaining vault is #R(data, "baseline_final_v_um")~µm, just above the floor (@fig:window(a)). The smallest initial vault that clears the floor is $h_(0,"min") =$ #R(data, "h0_min_um")~µm for heavy settling and #R(data, "h0_min_ccx_um")~µm for creep-dominated settling (@fig:window(b)).
+In the baseline heavy case, the film gap falls from #um(fp.h0_baseline_m) to #R(data, "baseline_final_h_um")~µm in 8 hours, while creep reaches #R(data, "baseline_final_s_um")~µm. The remaining vault is #R(data, "baseline_final_v_um")~µm, just above the floor (@fig:window(a)). The smallest initial vault that clears the floor is approximately $h_(0,"min") =$ #R(data, "h0_min_um")~µm (#fixed(heavy_floor, 2)~µm) for heavy settling and approximately #R(data, "h0_min_ccx_um")~µm (#fixed(creep_floor, 2)~µm) for creep-dominated settling (@fig:window(b)). The rounded display values (#R(data, "h0_min_um") and #R(data, "h0_min_ccx_um")~µm) round slightly below the exact floors, so all crossings and feasibility decisions use full precision.
 
 @tbl:windows gives the window for three lens designs. The thin, highly permeable lens has a linear ceiling of #R(data, "win_250_160_max_um")~µm. This leaves a window of #R(data, "win_250_160_ccx_width_um")~µm when creep dominates and misses by #signed(R(data, "win_250_160_width_um")).trim("−")~µm under heavy settling. The thick, less permeable lens has a negative ceiling, #signed(R(data, "win_450_100_max_um"))~µm. It exceeds the whole resistance budget before any tear layer is added, so no initial vault meets both floors.
 
@@ -391,7 +391,7 @@ The two criteria agree by construction in the linear model but not in the Monod 
 
 == Oxygen Uptake Laws
 
-@fig:oxygen(a) compares the two uptake laws at the same aqueous tension. For the 350 µm, Dk 120 lens at a 300 µm vault in the open eye, the surface tension is #R(data, "monod_open_std_300_mmHg")~mmHg with Monod uptake and #R(data, "linear_matched_open_std_300_mmHg")~mmHg with matched linear uptake. The zero-base model gives #R(data, "linear_open_std_300_mmHg")~mmHg.
+@fig:oxygen(a) compares the spatially resolved Monod cornea against the lumped linear model at the same posterior aqueous tension. For the 350 µm, Dk 120 lens at a 300 µm vault in the open eye, the surface tension is #R(data, "monod_open_std_300_mmHg")~mmHg with Monod uptake and #R(data, "linear_matched_open_std_300_mmHg")~mmHg with matched linear uptake. The zero-base model gives #R(data, "linear_open_std_300_mmHg")~mmHg.
 
 #figure(
   image("figures/fig2_oxygen_convergence.pdf", width: 100%),
@@ -403,7 +403,7 @@ The laws differ most at opposite ends of the sweep:
 - *Open eye.* Linear uptake underestimates surface oxygen, by up to #fixed(open_gap, 2)~mmHg for the thin lens at a 100 µm vault. Monod uptake saturates near $Q_"max"$ once the tension is far above $K_m$, while linear uptake keeps rising with tension. For the thick lens, the sign reverses at vaults of 450 µm and above.
 - *Closed eye.* Linear uptake overestimates surface oxygen at every vault. The difference reaches #fixed(closed_gap, 2)~mmHg (stored rounded as #R(data, "max_matched_div_mmHg")~mmHg) at #R(data, "max_matched_div_vault_um")~µm, the edge of the sweep, where it is still growing. At low tension the linear law draws less oxygen than the Monod law.
 
-Against the zero-base model, the largest difference is #R(data, "max_complete_div_mmHg")~mmHg, for the thin open-eye lens at #R(data, "max_complete_div_vault_um")~µm. This value mixes the uptake law with the posterior boundary and should not be read as the effect of Monod kinetics alone.
+Against the zero-base model, the largest difference is #R(data, "max_complete_div_mmHg")~mmHg, for the thin open-eye lens at #R(data, "max_complete_div_vault_um")~µm. This value mixes the posterior boundary with the corneal diffusion and uptake-law differences and should not be read as the effect of Monod kinetics alone.
 
 In the closed eye (55 mmHg, 350 µm lens, Dk 150, 300 µm vault), Monod uptake gives a surface tension of #R(data, "monod_closed_300_surf_mmHg")~mmHg. The matched linear model gives #R(data, "linear_matched_closed_300_surf_mmHg")~mmHg and the zero-base model #R(data, "linear_closed_300_surf_mmHg")~mmHg. Inside the cornea, the Monod tension falls to #R(data, "monod_closed_300_min_mmHg")~mmHg, below $K_m$. This severe modeled interior hypoxia is invisible to a model that resolves only the surface @harvitt1999 @chhabra2009. The zero-base model nearly matches the surface value and still gives no sign of it.
 
@@ -460,7 +460,7 @@ In-air tear-slab formulas must therefore not be used as estimates of clinical ov
 
 *Haptic creep.* The creep amplitude is the difference between two static solutions with assumed moduli and pressure. The creep time $tau$ is also assumed. The model does not simulate viscoelastic flow, curvature of the sclera, or contact with a real haptic. A nonlinear poroelastic model is a natural next step.
 
-*Solver records.* The finite-volume check does not test the integrated corneal uptake, and the solver does not report whether its nonlinear iteration converged. The public receipts omit the settling trajectory and the errors of the individual Runge-Kutta runs. @fig:window(a) is therefore drawn from the closed forms.
+*Solver records.* The finite-volume check does not test the integrated corneal uptake, and the historical receipts do not record nonlinear iteration counts. Replaying the preserved solver (`fgo/transport/oxygen_1d.py`) across all 40 Monod sweep cases reaches its 60-iteration cap with last-tested maximum absolute residuals between $7.45 times 10^(-9)$ and $8.94 times 10^(-8)$ (above the $10^(-11)$ stopping tolerance), while reproduced pressures agree with `evidence/results.json` within $7.5 times 10^(-12)$ mmHg and flux conservation holds to #sci(R(data, "fv_monod_flux_imbalance")). The public receipts omit the settling trajectory and the errors of the individual Runge-Kutta runs. @fig:window(a) is therefore drawn from the closed forms.
 
 *Gate history.* All #data.checks.len() numerical gates pass. The release receipt adds three Lean acceptance checks, for #(data.checks.len() + 3) in total. The gates were not preregistered. An internal adversarial review blocked an earlier run on five issues: an unmatched posterior boundary, the wording and scope of the closed-eye result, the use of in-air optics, a FormalGen domain that excluded insertion, and a loosened flux limit. The comparators, gates, drainage coefficient, and domain were then changed, and the study was repeated. The corrected run was replayed but not reviewed a second time. The review record also states that the cited claims were not checked against the full text of the sources.
 
@@ -472,7 +472,7 @@ Whether the window is open depends on three inputs that clinicians rarely know t
 
 Under the linear criterion, the results are consistent with fitting advice that favors low vaults and thin, highly permeable lenses @michaud2012 @compan2014. The direction of that advice survives the change to Monod uptake, since surface oxygen still falls as the vault or the lens resistance grows. The exact limits do not. A transmissibility limit and a surface-tension limit should therefore not be used interchangeably, and published vault limits should state which one they assume.
 
-The closed-eye result adds a second caution. Surface tension alone can look acceptable in a model while the interior of the cornea is almost depleted.
+The closed-eye result adds a second caution. Close agreement at the corneal surface can still conceal severe modeled interior depletion: at a 300 µm vault, the zero-base linear and Monod surface tensions are nearly identical (about 22 mmHg, both well below the open-eye 76 mmHg reference, with no separate closed-eye acceptance threshold defined here), while the interior cell-center tension falls to #R(data, "monod_closed_300_min_mmHg")~mmHg.
 
 The next step is clinical measurement. We propose a prospective study with serial anterior-segment OCT and corneal pachymetry across standardized lens thicknesses and permeabilities. It would replace the assumed settling parameters with measured ones and test which oxygen criterion tracks corneal swelling.
 
