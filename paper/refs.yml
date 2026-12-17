@@ -1,0 +1,179 @@
+marom2026:
+  type: misc
+  author:
+    - "Marom, Lee"
+    - "Buehler, Markus J."
+  title: "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design"
+  publisher: "arXiv:2611.41809, posted November 30, 2026"
+  date: 2026
+  url: "https://arxiv.org/abs/2611.41809"
+  note: "Code: https://github.com/lamm-mit/FormalGen (Apache-2.0)"
+
+holden1984:
+  type: article
+  author:
+    - "Holden, Brien A."
+    - "Mertz, George W."
+  title: "Critical oxygen levels to avoid corneal edema for daily and extended wear contact lenses"
+  parent:
+    type: periodical
+    title: "Investigative Ophthalmology & Visual Science"
+    volume: 25
+    issue: 10
+  date: 1984
+  page-range: 1161-1167
+  url: "https://pubmed.ncbi.nlm.nih.gov/6592160/"
+  serial-number:
+    pmid: "6592160"
+
+harvitt1999:
+  type: article
+  author:
+    - "Harvitt, Daniel M."
+    - "Bonanno, Joseph A."
+  title: "Re-evaluation of the oxygen diffusion model for predicting minimum contact lens Dk/t values needed to avoid corneal anoxia"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 76
+    issue: 10
+  date: 1999
+  page-range: 712-719
+  serial-number:
+    doi: "10.1097/00006324-199910000-00023"
+    pmid: "10524787"
+
+chhabra2009:
+  type: article
+  author:
+    - "Chhabra, Mahendra"
+    - "Prausnitz, John M."
+    - "Radke, Clayton J."
+  title: "Modeling corneal metabolism and oxygen transport during contact lens wear"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 86
+    issue: 5
+  date: 2009
+  page-range: 454-466
+  serial-number:
+    doi: "10.1097/OPX.0b013e31819f9e70"
+    pmid: "19357555"
+
+michaud2012:
+  type: article
+  author:
+    - "Michaud, Langis"
+    - "van der Worp, Eef"
+    - "Brazeau, Daniel"
+    - "Warde, Richard"
+    - "Giasson, Claude J."
+  title: "Predicting estimates of oxygen transmissibility for scleral lenses"
+  parent:
+    type: periodical
+    title: "Contact Lens and Anterior Eye"
+    volume: 35
+    issue: 6
+  date: 2012
+  page-range: 266-271
+  serial-number:
+    doi: "10.1016/j.clae.2012.07.004"
+    pmid: "22878418"
+
+compan2014:
+  type: article
+  author:
+    - "Compañ, Vicente"
+    - "Oliveira, Carla"
+    - "Aguilella-Arzo, Marcel"
+    - "Mollá, Sergio"
+    - "Peixoto-de-Matos, Sofia C."
+    - "González-Méijome, José M."
+  title: "Oxygen diffusion and edema with modern scleral rigid gas permeable contact lenses"
+  parent:
+    type: periodical
+    title: "Investigative Ophthalmology & Visual Science"
+    volume: 55
+    issue: 10
+  date: 2014
+  page-range: 6421-6429
+  serial-number:
+    doi: "10.1167/iovs.14-14038"
+    pmid: "25190661"
+
+kauffman2014:
+  type: article
+  author:
+    - "Kauffman, Michael J."
+    - "Gilmartin, Christopher A."
+    - "Bennett, Edward S."
+    - "Bassi, Carl J."
+  title: "A comparison of the short-term settling of three scleral lens designs"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 91
+    issue: 12
+  date: 2014
+  page-range: 1462-1466
+  serial-number:
+    doi: "10.1097/OPX.0000000000000409"
+    pmid: "25279781"
+
+barnett2021:
+  type: article
+  author:
+    - "Barnett, Melissa"
+    - "Courey, Claudine"
+    - "Fadel, Daddi"
+    - "Lee, Karen"
+    - "Michaud, Langis"
+    - "Montani, Giancarlo"
+    - "van der Worp, Eef"
+    - "Vincent, Stephen J."
+    - "Walker, Maria"
+    - "Bilkhu, Paramdeep"
+    - "Morgan, Philip B."
+  title: "CLEAR - Scleral lenses"
+  parent:
+    type: periodical
+    title: "Contact Lens and Anterior Eye"
+    volume: 44
+    issue: 2
+  date: 2021
+  page-range: 270-288
+  serial-number:
+    doi: "10.1016/j.clae.2021.02.001"
+    pmid: "33775380"
+
+celik2008:
+  type: article
+  author:
+    - "Celik, Ismail B."
+    - "Ghia, Urmila"
+    - "Roache, Patrick J."
+    - "Freitas, Christopher J."
+    - "Coleman, Hugh W."
+    - "Raad, Peter E."
+  title: "Procedure for estimation and reporting of uncertainty due to discretization in CFD applications"
+  parent:
+    type: periodical
+    title: "Journal of Fluids Engineering"
+    volume: 130
+    issue: 7
+  date: 2008
+  page-range: "078001"
+  serial-number:
+    doi: "10.1115/1.2960953"
+
+dhondt2004:
+  type: book
+  author:
+    - "Dhondt, G."
+  title: "The Finite Element Method for Three-Dimensional Thermomechanical Applications"
+  publisher: "John Wiley & Sons"
+  date: 2004
+  serial-number:
+    isbn: "978-0-470-85752-6"
+    doi: "10.1002/0470021217"
