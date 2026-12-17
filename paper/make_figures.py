@@ -404,8 +404,8 @@ def fig2_oxygen_convergence():
         ax.plot(vault, [row["linear_matched_p_surf_mmHg"] for row in sweep[regime]], color=style["color"],
                 linestyle="--", linewidth=1.2, zorder=3)
         handles.append(Line2D([], [], linewidth=1.5, label=label, **style, **MARK))
-    handles.append(Line2D([], [], color=BLACK, linewidth=1.5, label="Monod uptake"))
-    handles.append(Line2D([], [], color=BLACK, linewidth=1.2, linestyle="--", label="Linear uptake"))
+    handles.append(Line2D([], [], color=BLACK, linewidth=1.5, label="Spatial Monod"))
+    handles.append(Line2D([], [], color=BLACK, linewidth=1.2, linestyle="--", label="Lumped linear"))
     reference_line(ax, P_STAR, f"{P_STAR:.0f} mmHg", ":")
     ax.set_xlim(25, 525)
     ax.set_xticks([100, 200, 300, 400, 500])
@@ -413,7 +413,7 @@ def fig2_oxygen_convergence():
     ax.set_yticks([0, 50, 100, 150, 200])
     ax.set_xlabel("Tear vault (µm)")
     ax.set_ylabel("Surface oxygen tension (mmHg)")
-    ax.set_title("(a) Two uptake laws")
+    ax.set_title("(a) Spatial Monod vs. lumped linear")
     add_grid(ax)
     ax.legend(handles=handles, loc="upper right", **LEGEND)
 

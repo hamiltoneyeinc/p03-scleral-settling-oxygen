@@ -174,7 +174,7 @@ The study covers scleral lenses only. Overnight orthokeratology changes refracti
 
 #figure(
   image("figures/fig1_settling_window.pdf", width: 100%),
-  caption: [Settling and the linear oxygen ceiling. (a) Film gap, conjunctival creep, and apical vault over 8 hours for the baseline heavy case. The dotted line is the 100 µm clearance floor. (b) Largest initial vault that keeps the surface tension at or above 76 mmHg under the zero-base linear model, for three lens thicknesses. Horizontal lines mark the smallest initial vault for heavy (about #R(data, "h0_min_um")~µm) and creep-dominated (about #R(data, "h0_min_ccx_um")~µm) settling. The shaded region marks initial vaults where the 250 µm lens satisfies both floors when creep dominates; each thickness uses its own ceiling curve (the 350 µm lens crosses into feasibility only at Dk 180). Every ceiling lies below the heavy-settling line.],
+  caption: [Settling and the linear oxygen ceiling. (a) Film gap, conjunctival creep, and apical vault over 8 hours for the baseline heavy case. The dotted line is the 100 µm clearance floor. (b) Largest initial vault that keeps the surface tension at or above 76 mmHg under the zero-base linear model, for three lens thicknesses. Horizontal lines mark the smallest initial vault for heavy (about #R(data, "h0_min_um")~µm) and creep-dominated (about #R(data, "h0_min_ccx_um")~µm) settling. The shaded region marks initial vaults where the 250 µm lens satisfies both floors when creep dominates; each thickness uses its own ceiling curve (for the 350 µm lens, the continuous ceiling crosses the creep floor near Dk 173.8, and Dk 180 is the only sampled feasible permeability). Every ceiling lies below the heavy-settling line.],
 ) <fig:window>
 
 = Formal Models
@@ -211,6 +211,7 @@ The module `Projects.P03` imports both artifacts through namespace wrappers whos
 #figure(
   table(
     columns: (2.55in, 1fr),
+    inset: (x: 4pt, y: 2.8pt),
     align: left + top,
     toprule,
     table.header([*Lean theorem*], [*Proved statement*]),
@@ -255,6 +256,7 @@ If the radicand is not positive, no initial vault meets the clearance floor. Thi
 #figure(
   table(
     columns: (1.35in, 1fr),
+    inset: (x: 4pt, y: 2.8pt),
     align: left + top,
     toprule,
     table.header([*Model part*], [*Inputs*]),
@@ -327,6 +329,7 @@ On the finest mesh, the indentations are #R(data, "haptic_u_inst_fine_um") and #
 #figure(
   table(
     columns: (1.5fr, 1fr, 1fr, 1.1fr),
+    inset: (x: 4pt, y: 2.8pt),
     align: (left, center, center, center),
     toprule,
     table.header([*Quantity*], [*Haptic creep \ (µm)*], [*Open-eye surface \ tension (mmHg)*], [*Closed-eye cell-center \ minimum (mmHg)*]),
@@ -389,19 +392,19 @@ This collapse depends on the oxygen criterion. The linear ceiling is equivalent 
 
 The two criteria agree by construction in the linear model but not in the Monod model. At a combined transmissibility of $#fixed(reference_row.dk_t_eff_units, 1) times 10^(-9)$, the Monod model predicts #fixed(reference_row.monod_p_surf_mmHg, 1)~mmHg at the surface instead of about 76. The window theorem holds for the linear model only, and this study cannot decide which criterion predicts edema.
 
-== Oxygen Uptake Laws
+== Corneal Oxygen Models
 
-@fig:oxygen(a) compares the spatially resolved Monod cornea against the lumped linear model at the same posterior aqueous tension. For the 350 µm, Dk 120 lens at a 300 µm vault in the open eye, the surface tension is #R(data, "monod_open_std_300_mmHg")~mmHg with Monod uptake and #R(data, "linear_matched_open_std_300_mmHg")~mmHg with matched linear uptake. The zero-base model gives #R(data, "linear_open_std_300_mmHg")~mmHg.
+@fig:oxygen(a) compares the spatially resolved Monod cornea against the lumped linear model at the same posterior aqueous tension. For the 350 µm, Dk 120 lens at a 300 µm vault in the open eye, the surface tension is #R(data, "monod_open_std_300_mmHg")~mmHg with the spatial Monod model and #R(data, "linear_matched_open_std_300_mmHg")~mmHg with the matched lumped linear model. The zero-base model gives #R(data, "linear_open_std_300_mmHg")~mmHg.
 
 #figure(
   image("figures/fig2_oxygen_convergence.pdf", width: 100%),
-  caption: [Uptake laws and grid convergence. (a) Oxygen tension at the corneal surface against tear vault for Monod uptake (solid) and linear uptake with the same aqueous tension (dashed). The dotted line marks 76 mmHg. The closed-eye case uses a more permeable lens than the open-eye case of the same thickness. (b) Relative distance from the Richardson extrapolate on three grids, for the haptic creep amplitude and the open-eye Monod surface tension.],
+  caption: [Corneal oxygen models and grid convergence. (a) Oxygen tension at the corneal surface against tear vault for the spatially resolved Monod cornea (solid) and the lumped linear model at the same aqueous tension (dashed). The dotted line marks 76 mmHg. The closed-eye case uses a more permeable lens than the open-eye case of the same thickness. (b) Relative distance from the Richardson extrapolate on three grids, for the haptic creep amplitude and the open-eye Monod surface tension.],
 ) <fig:oxygen>
 
-The laws differ most at opposite ends of the sweep:
+The two models differ most at opposite ends of the sweep:
 
-- *Open eye.* Linear uptake underestimates surface oxygen, by up to #fixed(open_gap, 2)~mmHg for the thin lens at a 100 µm vault. Monod uptake saturates near $Q_"max"$ once the tension is far above $K_m$, while linear uptake keeps rising with tension. For the thick lens, the sign reverses at vaults of 450 µm and above.
-- *Closed eye.* Linear uptake overestimates surface oxygen at every vault. The difference reaches #fixed(closed_gap, 2)~mmHg (stored rounded as #R(data, "max_matched_div_mmHg")~mmHg) at #R(data, "max_matched_div_vault_um")~µm, the edge of the sweep, where it is still growing. At low tension the linear law draws less oxygen than the Monod law.
+- *Open eye.* The lumped linear model underestimates surface oxygen, by up to #fixed(open_gap, 2)~mmHg for the thin lens at a 100 µm vault, because its linear anterior flux grows proportionally with $p_s - p_b$ while Monod uptake in the spatially resolved cornea saturates near $Q_"max"$ once tension is far above $K_m$. For the thick lens, the sign reverses at vaults of 450 µm and above.
+- *Closed eye.* The lumped linear model overestimates surface oxygen at every vault. The difference reaches #fixed(closed_gap, 2)~mmHg (stored rounded as #R(data, "max_matched_div_mmHg")~mmHg) at #R(data, "max_matched_div_vault_um")~µm, the edge of the sweep, where it is still growing. At low tension, the lumped linear model predicts less anterior oxygen flux into the cornea than the spatially resolved Monod model.
 
 Against the zero-base model, the largest difference is #R(data, "max_complete_div_mmHg")~mmHg, for the thin open-eye lens at #R(data, "max_complete_div_vault_um")~µm. This value mixes the posterior boundary with the corneal diffusion and uptake-law differences and should not be read as the effect of Monod kinetics alone.
 
@@ -439,6 +442,7 @@ In-air tear-slab formulas must therefore not be used as estimates of clinical ov
 #figure(
   table(
     columns: (1.35in, 1fr),
+    inset: (x: 4pt, y: 2.8pt),
     align: left + top,
     toprule,
     table.header([*Evidence layer*], [*Scope and status in this study*]),
@@ -460,7 +464,7 @@ In-air tear-slab formulas must therefore not be used as estimates of clinical ov
 
 *Haptic creep.* The creep amplitude is the difference between two static solutions with assumed moduli and pressure. The creep time $tau$ is also assumed. The model does not simulate viscoelastic flow, curvature of the sclera, or contact with a real haptic. A nonlinear poroelastic model is a natural next step.
 
-*Solver records.* The finite-volume check does not test the integrated corneal uptake, and the historical receipts do not record nonlinear iteration counts. Replaying the preserved solver (`fgo/transport/oxygen_1d.py`) across all 40 Monod sweep cases reaches its 60-iteration cap with last-tested maximum absolute residuals between $7.45 times 10^(-9)$ and $8.94 times 10^(-8)$ (above the $10^(-11)$ stopping tolerance), while reproduced pressures agree with `evidence/results.json` within $7.5 times 10^(-12)$ mmHg and flux conservation holds to #sci(R(data, "fv_monod_flux_imbalance")). The public receipts omit the settling trajectory and the errors of the individual Runge-Kutta runs. @fig:window(a) is therefore drawn from the closed forms.
+*Solver records.* The finite-volume check does not test the integrated corneal uptake, and the historical receipts do not record nonlinear iteration counts. Replaying the preserved solver (`fgo/transport/oxygen_1d.py`) across all 40 Monod sweep cases reaches its 60-iteration cap with last-tested maximum absolute residuals between $7.45 times 10^(-9)$ and $8.94 times 10^(-8)$ (above the $10^(-11)$ stopping tolerance), while reproduced pressures agree with `evidence/results.json` within $7.5 times 10^(-12)$ mmHg. Maximum relative flux imbalance is $5.19 times 10^(-13)$ across the 40 sweep cases (open-eye 250 µm, Dk 160 lens at 50 µm vault) and #sci(R(data, "fv_monod_flux_imbalance")) across the six grid-refinement runs (both well below the #pow10(gate("fv_monod_flux_conservation").limit) gate). The public receipts omit the settling trajectory and the errors of the individual Runge-Kutta runs. @fig:window(a) is therefore drawn from the closed forms.
 
 *Gate history.* All #data.checks.len() numerical gates pass. The release receipt adds three Lean acceptance checks, for #(data.checks.len() + 3) in total. The gates were not preregistered. An internal adversarial review blocked an earlier run on five issues: an unmatched posterior boundary, the wording and scope of the closed-eye result, the use of in-air optics, a FormalGen domain that excluded insertion, and a loosened flux limit. The comparators, gates, drainage coefficient, and domain were then changed, and the study was repeated. The corrected run was replayed but not reviewed a second time. The review record also states that the cited claims were not checked against the full text of the sources.
 
@@ -489,6 +493,7 @@ python3 paper/make_figures.py
 typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/paper.pdf
 ```
 
+#set list(tight: true, spacing: 0.32em)
 *Version history.* Version 1.1.0 revises the text and figures and leaves the proofs, study code, and receipts of v1.0.0 (#doi_link("10.5281/zenodo.25052797")) unchanged. It corrects or completes the following statements in the v1.0.0 text:
 
 - *Window collapse.* Version 1.0.0 presented the collapse of the thin lens as a property of the design. Its own Monod data show that the collapse depends on the linear criterion. It also gave only one of the #feasible.len() designs that are feasible when creep dominates, and its figure shaded part of the area above the ceiling.
@@ -503,4 +508,5 @@ typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/pap
 
 The preserved `evidence/receipt.json` lists a PDF digest (`6e118532...`) that differs from the digest of the released v1.0.0 PDF in `SHA256SUMS` (`c35999e5...`). References use author-year Harvard style with clickable links across all 10 references (eight DOIs, one PubMed URL, and one arXiv URL); historical PMIDs and Dhondt's ISBN are retained as structured metadata in `paper/refs.yml`.
 
+#show bibliography: set par(spacing: 0.40em)
 #bibliography("refs.yml", style: "harvard-cite-them-right", title: [References])
