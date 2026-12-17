@@ -403,7 +403,7 @@ The two criteria agree by construction in the linear model but not in the Monod 
 
 The two models differ most at opposite ends of the sweep:
 
-- *Open eye.* The lumped linear model underestimates surface oxygen, by up to #fixed(open_gap, 2)~mmHg for the thin lens at a 100 µm vault, because its linear anterior flux grows proportionally with $p_s - p_b$ while Monod uptake in the spatially resolved cornea saturates near $Q_"max"$ once tension is far above $K_m$. For the thick lens, the sign reverses at vaults of 450 µm and above.
+- *Open eye.* The lumped linear model predicts lower surface oxygen tension across most vaults. For the 250 µm, Dk 160 lens at a 100 µm vault, it predicts higher anterior flux (6.92 versus 4.66 µL/(cm²·h)) and lower surface tension (100.96 versus 118.57 mmHg), a difference of #fixed(open_gap, 2)~mmHg. For the thick lens, the sign reverses at vaults of 450 µm and above.
 - *Closed eye.* The lumped linear model overestimates surface oxygen at every vault. The difference reaches #fixed(closed_gap, 2)~mmHg (stored rounded as #R(data, "max_matched_div_mmHg")~mmHg) at #R(data, "max_matched_div_vault_um")~µm, the edge of the sweep, where it is still growing. At low tension, the lumped linear model predicts less anterior oxygen flux into the cornea than the spatially resolved Monod model.
 
 Against the zero-base model, the largest difference is #R(data, "max_complete_div_mmHg")~mmHg, for the thin open-eye lens at #R(data, "max_complete_div_vault_um")~µm. This value mixes the posterior boundary with the corneal diffusion and uptake-law differences and should not be read as the effect of Monod kinetics alone.
@@ -450,7 +450,7 @@ In-air tear-slab formulas must therefore not be used as estimates of clinical ov
     [Mathematically proved \ (Lean 4.12.0)],
     [In `OptoFormalCore`: uniqueness of each settling equation, the two-sided window for linear uptake, and the sign of the in-air tear-lens shift. In `Projects.P03`: agreement with FormalGen's emitted objects, inclusion of the trajectory in the settling domain, and the collapse condition. In the FormalGen artifacts: derivatives, vector-field commutation, trajectory mapping, domains, units, and reference equality.],
     [Numerically checked \ (JAX, SciPy, finite volume, CalculiX)],
-    [Settling solvers against closed forms, flux conservation, three-grid convergence of the open-eye surface tension and the haptic creep amplitude, refinement of the closed-eye minimum, the difference between uptake laws, and tear-lens shifts in air and between lens and cornea.],
+    [Settling solvers against closed forms, flux conservation, three-grid convergence of the open-eye surface tension and the haptic creep amplitude, refinement of the closed-eye minimum, the surface-tension difference between the two corneal models, and tear-lens shifts in air and between lens and cornea.],
     [Requires bench or clinical validation],
     [Blink-driven tear exchange, toric and non-uniform landing zones, separate epithelial, stromal, and endothelial uptake, and hyperelastic or poroelastic conjunctiva, none of which the models contain. Corneal edema thresholds and individual settling curves.],
     bottomrule,
@@ -499,7 +499,7 @@ typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/pap
 - *Window collapse.* Version 1.0.0 presented the collapse of the thin lens as a property of the design. Its own Monod data show that the collapse depends on the linear criterion. It also gave only one of the #feasible.len() designs that are feasible when creep dominates, and its figure shaded part of the area above the ceiling.
 - *Theorem sources.* Of the #R(data, "bridge_p03_theorems") companion theorems, #bridges are bridges and #corollaries is a corollary that uses no FormalGen object. The window, horizon, and uniqueness theorems belong to the shared library. Version 1.0.0 described all of them as bridged to FormalGen.
 - *Scope of the proofs.* Uniqueness is proved by two separate theorems with different time domains, not for one coupled system. The change of variables is proved in one direction, and the abstract of v1.0.0 listed its components in the wrong order. The oxygen theorem requires $p_b < p^* < p_e$. The collapse condition is a strict inequality for one given $h_0$. The formula for $h_(0,"min")$ is not a Lean theorem.
-- *Uptake laws.* The largest matched difference occurs in the closed eye, where linear uptake overestimates oxygen. Version 1.0.0 explained it by saturation, which applies to the open eye. The open-eye and closed-eye lenses of 350 µm also differ in permeability.
+- *Corneal oxygen models.* The largest matched difference occurs in the closed eye, where the lumped linear model predicts higher surface oxygen. Version 1.0.0 attributed it to open-eye saturation, whereas the comparison changes both corneal diffusion and uptake. The 350 µm open- and closed-eye lenses also differ in permeability.
 - *Reported errors.* Version 1.0.0 printed two small errors as zero. The Runge-Kutta ratio measures the film gap only, and the reference formulas labeled as exact Lean values are Python transcriptions.
 - *Gates.* Version 1.0.0 said that all tolerances were frozen before the solvers ran. Several were set or changed after the review described above. The #pct(gate("ccx_haptic_force_balance").limit)% force-balance limit is written in the study script and not in `expected.json`.
 - *Omitted inputs.* Version 1.0.0 did not state the tear permeability, the open-eye oxygen tension, the corneal thickness, the back-surface radius of the steep case, or the oblate case.
@@ -508,5 +508,6 @@ typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/pap
 
 The preserved `evidence/receipt.json` lists a PDF digest (`6e118532...`) that differs from the digest of the released v1.0.0 PDF in `SHA256SUMS` (`c35999e5...`). References use author-year Harvard style with clickable links across all 10 references (eight DOIs, one PubMed URL, and one arXiv URL); historical PMIDs and Dhondt's ISBN are retained as structured metadata in `paper/refs.yml`.
 
-#show bibliography: set par(spacing: 0.40em)
+#show bibliography: set text(size: 8.8pt)
+#show bibliography: set par(leading: 0.48em, spacing: 0.36em)
 #bibliography("refs.yml", style: "harvard-cite-them-right", title: [References])
